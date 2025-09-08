@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korrapati Sreevarshini - Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-lavender: #8A2BE2;
+            --light-lavender: #E6E6FA;
+            --medium-lavender: #DDA0DD;
+            --dark-lavender: #663399;
+            --text-dark: #2D2D2D;
+            --text-light: #FFFFFF;
+            --background-light: #F8F6FF;
+            --shadow: 0 10px 30px rgba(138, 43, 226, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F8F6FF 0%, #E6E6FA 100%);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(138, 43, 226, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light-lavender);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-lavender) 0%, var(--dark-lavender) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.06)"/><circle cx="90" cy="90" r="2.5" fill="rgba(255,255,255,0.04)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: slideUp 1s ease forwards 0.3s;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-lavender);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: slideUp 1s ease forwards 0.6s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--text-light);
+            color: var(--primary-lavender);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: slideUp 1s ease forwards 0.9s;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-lavender);
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-lavender), var(--medium-lavender));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: var(--text-light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .profile-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-lavender), var(--medium-lavender));
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .about-text {
+            transform: translateX(50px);
+            opacity: 0;
+            transition: all 0.6s ease 0.2s;
+        }
+
+        .about-text.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background: var(--text-light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-lavender);
+            transition: all 0.3s ease;
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .info-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.25);
+        }
+
+        .info-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary-lavender);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: var(--primary-lavender);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            background: var(--text-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            transform: scale(0.9);
+            opacity: 0;
+        }
+
+        .skill-item.visible {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary-lavender);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-lavender), var(--dark-lavender));
+            color: var(--text-light);
+            margin-top: 4rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .contact-item.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light-lavender);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            75% { transform: translateY(10px) rotate(-5deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-lavender);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-lavender);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">KS</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Korrapati Sreevarshini</h1>
+            <p class="subtitle">Aspiring AI/ML Engineer</p>
+            <a href="#about" class="cta-button">Discover More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="profile-card">
+                <div class="profile-img">KS</div>
+                <h3>Korrapati Sreevarshini</h3>
+                <p>AI/ML Enthusiast</p>
+                <p><strong>Age:</strong> 18 years</p>
+                <p><strong>Born:</strong> July 22, 2006</p>
+            </div>
+            <div class="about-text">
+                <p>Hello! I'm Sreevarshini, a passionate and dedicated student pursuing Artificial Intelligence and Machine Learning at NRI Institute of Technology. My journey in the world of AI began with curiosity about how machines can learn and adapt, and it has evolved into a deep passion for creating intelligent solutions.</p>
+                <p>With a strong foundation in programming and mathematical concepts, I'm constantly exploring new technologies and methodologies in AI/ML. My goal is to contribute to innovative projects that can make a positive impact on society through intelligent automation and data-driven insights.</p>
+                <p>When I'm not coding or studying algorithms, I enjoy exploring the latest research papers, participating in hackathons, and collaborating on open-source projects. I believe in continuous learning and staying updated with the rapidly evolving field of artificial intelligence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Personal Info -->
+    <section id="education" class="section">
+        <h2>Education & Information</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="icon"><i class="fas fa-university"></i></div>
+                <h3>University</h3>
+                <p>NRI Institute of Technology</p>
+                <small>Pursuing excellence in technical education</small>
+            </div>
+            <div class="info-card">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <h3>Branch</h3>
+                <p>Artificial Intelligence & Machine Learning</p>
+                <small>Specializing in cutting-edge AI technologies</small>
+            </div>
+            <div class="info-card">
+                <div class="icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email</h3>
+                <p>sreevarshinikorrapati@gmail.com</p>
+                <small>Feel free to reach out anytime</small>
+            </div>
+            <div class="info-card">
+                <div class="icon"><i class="fas fa-birthday-cake"></i></div>
+                <h3>Date of Birth</h3>
+                <p>July 22, 2006</p>
+                <small>Young and ambitious</small>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-python"></i></div>
+                <h3>Python (Basics)</h3>
+                <p>Fundamental programming concepts</p>
+            </div>
+            <div class="skill-item">
+                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                <h3>HTML & CSS</h3>
+                <p>Web development fundamentals</p>
+            </div>
+            <div class="skill-item">
+                <div class="skill-icon"><i class="fas fa-code"></i></div>
+                <h3>C Programming (Basics)</h3>
+                <p>Structured programming concepts</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <h2 style="color: white;">Get In Touch</h2>
+        <div class="contact-content">
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email</h3>
+                <p>sreevarshinikorrapati@gmail.com</p>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                <h3>LinkedIn</h3>
+                <a href=https://www.linkedin.com/in/korrapati-sreevarshini-374769338?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app target="_blank" style="color: white; text-decoration: none;">Connect with me</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Field</h3>
+                <p>AI/ML Engineering</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.profile-card, .about-text, .info-card, .skill-item, .contact-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(138, 43, 226, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(138, 43, 226, 0.95)';
+            }
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const rate = scrolled * -0.5;
+            hero.style.transform = `translateY(${rate}px)`;
+        });
+
+        // Dynamic typing effect for subtitle
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const subtitle = document.querySelector('.hero .subtitle');
+                typeWriter(subtitle, 'Aspiring AI/ML Engineer', 80);
+            }, 1500);
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateY(-10px) scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Easter egg: Console message
+        console.log('%c🎉 Welcome to Sreevarshini\'s Portfolio! 🎉', 'color: #8A2BE2; font-size: 20px; font-weight: bold;');
+        console.log('%cBuilt with ❤️ and lots of lavender 💜', 'color: #DDA0DD; font-size: 14px;');
+    </script>
+</body>
+</html>
